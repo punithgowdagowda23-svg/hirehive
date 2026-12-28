@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hirehive-ai",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hirehive-ai-db",
+      "database_id": "a8063874-1785-4007-9682-f653dba83d43",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "env": {
+    "preview": {
+      "name": "hirehive-ai-preview",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "hirehive-ai-db",
+          "database_id": "d22ea2dd-6da7-4665-8abe-592be5e2bba3",
+          "migrations_dir": "migrations"
+        }
+      ]
+    },
+    "production": {
+      "name": "hirehive-ai",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "hirehive-ai-db",
+          "database_id": "a8063874-1785-4007-9682-f653dba83d43",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
+}
